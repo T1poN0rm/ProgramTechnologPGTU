@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo List</title>
+    <style>
+        .todo-container { width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px;}
+        #newtask input { width: 70%; padding: 10px; }
+        #newtask button { width: 25%; padding: 10px; background: #0d75ec; color: white; border: none;}
+        .task { display: flex; justify-content: space-between; margin-top: 10px; padding: 10px; background: #c5e1e6;}
+        .delete { color: red; background: transparent; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="todo-container">
+        <div id="newtask">
+            <input type="text" placeholder="Введите описание задачи">
+            <button id="push">Добавить</button>
+        </div>
+        <div id="tasks"></div>
+    </div>
+
+    <script>
+        // Сюда скопируй JS код для ToDo из index.html
+        document.querySelector('#push').onclick = function () {
+            var input = document.querySelector('#newtask input');
+            if (input.value.length == 0) alert("Введите задачу!");
+            else {
+                document.querySelector('#tasks').innerHTML += `<div class="task"><span>${input.value}</span><button class="delete">&#10006;</button></div>`;
+                input.value = '';
+                var current_tasks = document.querySelectorAll(".delete");
+                for (var i = 0; i < current_tasks.length; i++) {
+                    current_tasks[i].onclick = function () { this.parentNode.remove(); }
+                }
+            }
+        };
+    </script>
+    <br>
+    <a href="index.html">← Вернуться на главную</a>
+</body>
+</html>

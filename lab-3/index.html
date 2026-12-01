@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Практическая работа №4 - Базовые теги HTML">
+    <title>Практическая работа №4 - Главная</title>
+
+    <style>
+        /* Общие стили для главной страницы */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        header h1 {
+            color: #ffffff;
+            margin: 0;
+        }
+
+        nav {
+            background-color: #ffffff;
+            padding: 14px 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #4b5563;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover {
+            background-color: #eef2ff;
+            color: #4f46e5;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 32px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        h1, h2 {
+            color: #111827;
+            font-weight: 700;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+            margin: 36px 0;
+        }
+
+        /* Стили для карточек заданий */
+        .task-card {
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #6366f1;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            background: #f9fafb;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.08);
+            background: #ffffff;
+        }
+
+        .task-card h3 {
+            margin-top: 0;
+            color: #4f46e5;
+            font-size: 1.25rem;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            color: #ffffff;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+        }
+
+        /* Стили для таблицы */
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 24px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            background-color: #f3f4f6;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Практическая работа №4</h1>
+        <p>Знакомство с базовыми тегами HTML</p>
+    </header>
+
+    <!-- Навигация по всем созданным файлам -->
+    <nav>
+        <a href="welcome.html">Задание 1 (Текст)</a>
+        <a href="signs.html">Задание 2 (Знаки)</a>
+        <a href="ToDo_list.html">Задание 4 (ToDo)</a>
+        <a href="404_page.html">Страница 404</a>
+    </nav>
+
+    <main>
+        <!-- Блок 1: Структура и текст (Задание 1) -->
+        <section class="task-card">
+            <h2>Задание 1. Структура HTML и текстовый контент</h2>
+            <p>
+                <time datetime="2024-11-23">Сегодня</time> я начал изучать язык разметки <strong>HTML</strong> 
+                и каскадные таблицы стилей <strong>CSS</strong>.
+            </p>
+            <p>Эта страница является демонстрацией базовой структуры HTML-документа. Для просмотра полного выполнения первого задания перейдите по ссылке.</p>
+            <a href="welcome.html" class="btn-link">Открыть welcome.html</a>
+        </section>
+
+        <hr>
+
+        <!-- Блок 2: SVG и графика (Задание 2) -->
+        <section class="task-card">
+            <h2>Задание 2. Размещение графики (Дорожные знаки)</h2>
+            <p>В отдельном файле реализовано размещение изображений дорожных знаков. 
+            Использована библиотека jQuery для отображения всплывающих подсказок (Tooltip) при наведении курсора.</p>
+            <p>В проекте используется локальная папка <code>assets/signs</code> с графическими материалами.</p>
+            <a href="signs.html" class="btn-link">Открыть signs.html</a>
+        </section>
+
+        <hr>
+
+        <!-- Блок 3: Таблицы и Формы (Демонстрация из README) -->
+        <section class="task-card">
+            <h2>Задание 3. Таблицы и Формы (Демонстрация)</h2>
+            
+            <h3>Таблица успеваемости</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Предмет</th>
+                        <th>Оценка</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>CSS</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>5</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Форма обратной связи</h3>
+            <form action="#" method="GET">
+                <div style="margin-bottom: 10px;">
+                    <label for="name">Ваше имя:</label><br>
+                    <input type="text" id="name" name="name" required style="padding: 5px; width: 300px;">
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label for="email">Email:</label><br>
+                    <input type="email" id="email" name="email" required style="padding: 5px; width: 300px;">
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label for="message">Сообщение:</label><br>
+                    <textarea id="message" name="message" rows="4" style="padding: 5px; width: 300px;"></textarea>
+                </div>
+                <input type="submit" value="Отправить" class="btn-link" style="border: none; cursor: pointer;">
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- Блок 4: ToDo List (Задание 4) -->
+        <section class="task-card">
+            <h2>Задание 4. Список дел ToDo</h2>
+            <p>Интерактивный список задач, созданный с использованием HTML, CSS и JavaScript. 
+            В отдельном файле добавлены SVG-иконки, фон-изображение и стилизация элементов.</p>
+            <a href="ToDo_list.html" class="btn-link">Открыть ToDo_list.html</a>
+        </section>
+
+        <hr>
+
+        <!-- Блок 5: 404 -->
+        <section class="task-card">
+            <h2>Задание 5. Страница 404</h2>
+            <p>Страница ошибки, которая появляется при переходе на несуществующий адрес. 
+            Содержит фоновую графику, информационное сообщение и кнопки возврата к навигации.</p>
+            <a href="404_page.html" class="btn-link" style="background-color: #e74c3c;">Проверить страницу 404</a>
+        </section>
+
+    </main>
+
+</body>
+</html>
