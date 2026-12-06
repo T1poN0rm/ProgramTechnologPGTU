@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дорожные знаки</title>
+    <link rel="stylesheet" href="https://jquery.com">
+    <script src="https://jquery.com"></script>
+    <script src="https://jquery.com"></script>
+
+    <style>
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip .ui-tooltip {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 1;
+        }
+
+        img {
+            width: 100px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        $(function () {
+            $(document).tooltip({
+                items: "img",
+                content: function () {
+                    var $element = $(this);
+                    if ($element.is("img")) {
+                        return $element.data('hint');
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+    <p>
+        <img src="signs/1_11_1.svg" class="tooltip" data-hint="1.11.1 Опасный поворот (направо)"
+            alt="Опасный поворот направо">
+        <img src="signs/1_11_2.svg" class="tooltip" data-hint="1.11.2 Опасный поворот (налево)"
+            alt="Опасный поворот налево">
+        <img src="signs/1_12_1.svg" class="tooltip" data-hint="1.12.1 Опасные повороты (с первым поворотом направо)"
+            alt="Опасные повороты направо">
+    </p>
+
+    <p>
+        <img src="signs/1_12_2.svg" class="tooltip" data-hint="1.12.2 Опасные повороты (с первым поворотом налево)"
+            alt="Опасные повороты налево">
+        <img src="signs/1_13.svg" class="tooltip" data-hint="1.13 Крутой спуск" alt="Крутой спуск">
+        <img src="signs/1_14.svg" class="tooltip" data-hint="1.14 Крутой подъём" alt="Крутой подъем">
+    </p>
+
+    <p>
+        <img src="signs/1_9.svg" class="tooltip" data-hint="1.9 Разводной мост" alt="Разводной мост">
+        <img src="signs/1_10.svg" class="tooltip" data-hint="1.10 Выезд на набережную" alt="Выезд на набережную">
+        <img src="signs/1_15.svg" class="tooltip" data-hint="1.15 Скользкая дорога" alt="Скользкая дорога">
+    </p>
+
+</body>
+
+</html>

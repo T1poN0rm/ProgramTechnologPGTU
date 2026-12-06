@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo list</title>
+    <style>
+        *,
+        *:before,
+        *:after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(rgba(17, 24, 39, 0.6), rgba(17, 24, 39, 0.75)),
+                url('https://unsplash.com') no-repeat center center/cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            width: 40%;
+            top: 50%;
+            left: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            min-width: 450px;
+            position: absolute;
+            min-height: 100px;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        #newtask {
+            position: relative;
+            padding: 30px 20px 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #newtask input {
+            width: 85%;
+            height: 45px;
+            padding: 12px 15px;
+            color: #1f2937;
+            font-weight: 500;
+            border-radius: 8px;
+            font-size: 15px;
+            border: 2px solid #d1d5db;
+            transition: border-color 0.2s;
+        }
+
+        #newtask input:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        #newtask button {
+            width: 12%;
+            height: 45px;
+            background-color: #10b981;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            outline: none;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        #newtask button:hover {
+            background-color: #059669;
+        }
+
+        #tasks {
+            border-radius: 12px;
+            width: 100%;
+            position: relative;
+            padding: 15px 20px 30px 20px;
+        }
+
+        .task {
+            border-radius: 8px;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e5e7eb;
+            background-color: #f3f4f6;
+            height: 50px;
+            margin-bottom: 10px;
+            padding: 5px 10px 5px 15px;
+            display: flex;
+            transition: transform 0.1s;
+        }
+
+        .task:hover {
+            background-color: #e5e7eb;
+        }
+
+        .task span {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .task button {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            height: 36px;
+            width: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .task button:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="newtask">
+            <input type="text" placeholder="Введите описание задачи">
+            <button id="push" title="Добавить задачу">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+        <div id="tasks"></div>
+    </div>
+
+    <script>
+        window.onload = function () {
+            document.querySelector('#push').onclick = function () {
+                const inputField = document.querySelector('#newtask input');
+
+                if (inputField.value.trim().length == 0) {
+                    alert("Пожалуйста, введите название задачи!");
+                } else {
+                    document.querySelector('#tasks').innerHTML += `
+                        <div class="task">
+                            <span id="taskname">
+                                ${inputField.value}
+                            </span>
+                            <button class="delete" title="Удалить задачу">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+
+                    inputField.value = "";
+
+                    var current_tasks = document.querySelectorAll(".delete");
+                    for (var i = 0; i < current_tasks.length; i++) {
+                        current_tasks[i].onclick = function () {
+                            this.parentNode.remove();
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
