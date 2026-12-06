@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПГТУ — Радиотехнический факультет (РТФ) | Йошкар-Ола</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link">
+                <i class="fa-solid fa-graduation-cap logo-icon" aria-hidden="true"></i>
+                <span class="logo-text">
+                    <span class="logo-top">
+                        <strong class="logo-abbr">ПГТУ</strong>
+                        <span class="logo-fullname">Поволжский государственный технологический университет</span>
+                    </span>
+                    <span class="logo-slogan">Знания. Технологии. Возможности. — г. Йошкар-Ола</span>
+                </span>
+            </a>
+
+            <div class="header-right">
+                <ul class="role-menu">
+                    <li><a href="#programs">Абитуриентам</a></li>
+                    <li><a href="#events">Студентам</a></li>
+                    <li><a href="#footer-contacts">Сотрудникам</a></li>
+                </ul>
+
+                <form class="search-form" action="#news" method="get">
+                    <label for="site-search" class="visually-hidden">Поиск по сайту</label>
+                    <input id="site-search" type="search" name="q" placeholder="Поиск по сайту...">
+                    <button type="submit" aria-label="Найти">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#about-faculty" class="active">Главная</a></li>
+                <li><a href="#about-faculty">О факультете</a></li>
+                <li><a href="#programs">Образование</a></li>
+                <li><a href="#departments">Наука и кафедры</a></li>
+                <li><a href="#events">Студенческая жизнь</a></li>
+                <li><a href="#news">Новости</a></li>
+                <li><a href="#footer-contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container page-layout">
+        <main class="main-content">
+
+            <!-- Информация об университете и факультете -->
+            <section id="about-faculty" class="hero-section">
+                <div class="hero-content">
+                    <span class="hero-tag">ФАКУЛЬТЕТ • ПГТУ (ВОЛГАТЕХ)</span>
+                    <h1>Радиотехнический факультет</h1>
+                    <p>Инженерная подготовка в области радиотехники, инфокоммуникаций, электроники и конструирования радиоаппаратуры в г. Йошкар-Ола.</p>
+                    <a href="#programs" class="btn-primary">
+                        Узнать больше <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <ul class="hero-highlights">
+                    <li>
+                        <span class="highlight-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></span>
+                        <span>Радиосвязь и радиолокация</span>
+                    </li>
+                    <li>
+                        <span class="highlight-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+                        <span>Микроэлектроника и ПЛИС</span>
+                    </li>
+                    <li>
+                        <span class="highlight-icon"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span>
+                        <span>Научные лаборатории и СКБ</span>
+                    </li>
+                    <li>
+                        <span class="highlight-icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>
+                        <span>Связь с предприятиями РМЭ</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Факультеты / направления и подразделения -->
+            <section id="departments" class="content-section">
+                <div class="section-header">
+                    <h2>Направления и подразделения РТФ</h2>
+                    <a href="#programs" class="section-link">Все программы</a>
+                </div>
+
+                <div class="cards-grid-4">
+                    <article class="info-card">
+                        <i class="fa-solid fa-wave-square card-icon" aria-hidden="true"></i>
+                        <h3>11.03.01 Радиотехника</h3>
+                        <p>Антенные системы, СВЧ-техника, радиолокация и цифровая обработка сигналов.</p>
+                        <a href="#programs" class="btn-card">Подробнее</a>
+                    </article>
+
+                    <article class="info-card">
+                        <i class="fa-solid fa-wifi card-icon" aria-hidden="true"></i>
+                        <h3>11.03.02 Инфокоммуникации</h3>
+                        <p>Сети и системы связи, передача данных и беспроводные технологии.</p>
+                        <a href="#programs" class="btn-card">Подробнее</a>
+                    </article>
+
+                    <article class="info-card">
+                        <i class="fa-solid fa-gears card-icon" aria-hidden="true"></i>
+                        <h3>11.03.03 Конструирование ЭС</h3>
+                        <p>Проектирование и технология электронных средств, САПР и печатные платы.</p>
+                        <a href="#programs" class="btn-card">Подробнее</a>
+                    </article>
+
+                    <article class="info-card">
+                        <i class="fa-solid fa-microchip card-icon" aria-hidden="true"></i>
+                        <h3>11.03.04 Электроника</h3>
+                        <p>Твердотельная электроника, полупроводниковые приборы и наноэлектроника.</p>
+                        <a href="#programs" class="btn-card">Подробнее</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Новости факультета -->
+            <section id="news" class="content-section">
+                <div class="section-header">
+                    <h2>Новости факультета</h2>
+                    <a href="#news" class="section-link">Все новости</a>
+                </div>
+
+                <div class="cards-grid-3">
+                    <article class="news-card">
+                        <img src="images/news-1.jpg" alt="Студенты РТФ в лаборатории электроники">
+                        <div class="news-body">
+                            <time class="news-date" datetime="2026-05-15">15 мая 2026</time>
+                            <h3>Студенты РТФ победили в олимпиаде по схемотехнике</h3>
+                            <p>Команда радиотехнического факультета ПГТУ заняла первое место во всероссийском конкурсе.</p>
+                            <a href="#news" class="read-more">Читать далее</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <img src="images/news-2.jpg" alt="Стенд измерения СВЧ-сигналов в 3 корпусе ПГТУ">
+                        <div class="news-body">
+                            <time class="news-date" datetime="2026-05-12">12 мая 2026</time>
+                            <h3>Открыта новая лаборатория микроэлектроники</h3>
+                            <p>В 3-м учебном корпусе ПГТУ запущен стенд для исследования СВЧ-модулей.</p>
+                            <a href="#news" class="read-more">Читать далее</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <img src="images/news-3.jpg" alt="Празднование Дня радио на РТФ">
+                        <div class="news-body">
+                            <time class="news-date" datetime="2026-05-07">7 мая 2026</time>
+                            <h3>На факультете отпраздновали День радио</h3>
+                            <p>Прошла выставка разработок СКБ «Радиотехник» и встреча с выпускниками РТФ.</p>
+                            <a href="#news" class="read-more">Читать далее</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Образовательные программы -->
+            <section id="programs" class="content-section">
+                <div class="section-header">
+                    <h2>Образовательные программы</h2>
+                    <a href="#footer-contacts" class="section-link">Приёмная комиссия</a>
+                </div>
+
+                <div class="cards-grid-4">
+                    <article class="info-card">
+                        <i class="fa-solid fa-desktop card-icon" aria-hidden="true"></i>
+                        <h3>Бакалавриат</h3>
+                        <p>Фундаментальная инженерная подготовка в области радиотехники и электроники.</p>
+                        <a href="#footer-contacts" class="btn-card">Подробнее</a>
+                    </article>
+
+                    <article class="info-card">
+                        <i class="fa-solid fa-gear card-icon" aria-hidden="true"></i>
+                        <h3>Магистратура</h3>
+                        <p>Углубленное изучение систем связи, обработки сигналов и научных методов.</p>
+                        <a href="#footer-contacts" class="btn-card">Подробнее</a>
+                    </article>
+
+                    <article class="info-card">
+                        <i class="fa-solid fa-chart-column card-icon" aria-hidden="true"></i>
+                        <h3>Аспирантура</h3>
+                        <p>Научно-исследовательская работа и подготовка диссертаций на соискание учёной степени.</p>
+                        <a href="#footer-contacts" class="btn-card">Подробнее</a>
+                    </article>
+
+                    <article class="info-card">
+                        <i class="fa-solid fa-book-open card-icon" aria-hidden="true"></i>
+                        <h3>Дополнительное образование</h3>
+                        <p>Повышение квалификации и программы профессиональной переподготовки в ПГТУ.</p>
+                        <a href="#footer-contacts" class="btn-card">Подробнее</a>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Боковая панель: важная информация, мероприятия, контакты -->
+        <aside class="sidebar">
+
+            <section class="sidebar-card" aria-labelledby="important-title">
+                <h2 id="important-title" class="sidebar-title">Важная информация</h2>
+                <ul class="important-list">
+                    <li><a href="#programs"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Расписание занятий</a></li>
+                    <li><a href="#programs"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Поступление 2026</a></li>
+                    <li><a href="#events"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Стипендии</a></li>
+                    <li><a href="#footer-contacts"><i class="fa-solid fa-building" aria-hidden="true"></i> Общежитие</a></li>
+                    <li><a href="#about-faculty"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Документы</a></li>
+                    <li><a href="#footer-contacts"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Частые вопросы</a></li>
+                </ul>
+            </section>
+
+            <section id="events" class="sidebar-card" aria-labelledby="events-title">
+                <h2 id="events-title" class="sidebar-title">Ближайшие мероприятия</h2>
+
+                <article class="event-item">
+                    <div class="event-badge">
+                        <time datetime="2026-05-20">
+                            <span class="event-day">20</span>
+                            <span class="event-month">МАЯ</span>
+                        </time>
+                    </div>
+                    <div class="event-details">
+                        <h3>Научный семинар «СВЧ-техника и связь»</h3>
+                        <p>Корпус №3, ауд. 312, <time datetime="15:00">15:00</time></p>
+                    </div>
+                </article>
+
+                <article class="event-item">
+                    <div class="event-badge">
+                        <time datetime="2026-05-25">
+                            <span class="event-day">25</span>
+                            <span class="event-month">МАЯ</span>
+                        </time>
+                    </div>
+                    <div class="event-details">
+                        <h3>День открытых дверей РТФ</h3>
+                        <p>Познакомьтесь с факультетом. Ауд. 201, <time datetime="12:00">12:00</time></p>
+                    </div>
+                </article>
+
+                <article class="event-item">
+                    <div class="event-badge">
+                        <time datetime="2026-05-27">
+                            <span class="event-day">27</span>
+                            <span class="event-month">МАЯ</span>
+                        </time>
+                    </div>
+                    <div class="event-details">
+                        <h3>Конференция «Радиоэлектроника будущего»</h3>
+                        <p>Корпус №3, ауд. 305, <time datetime="10:00">10:00</time></p>
+                    </div>
+                </article>
+
+                <a href="#events" class="sidebar-more">Все мероприятия</a>
+            </section>
+
+            <section class="sidebar-card" aria-labelledby="sidebar-contacts-title">
+                <h2 id="sidebar-contacts-title" class="sidebar-title">Контакты факультета</h2>
+                <address class="sidebar-address">
+                    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> г. Йошкар-Ола, ул. Панфилова, д. 17, учебный корпус №3, ауд. 316</p>
+                    <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+78362686815">+7 (8362) 68-68-15</a></p>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:rtf@volgatech.net">rtf@volgatech.net</a></p>
+                    <p><i class="fa-regular fa-clock" aria-hidden="true"></i> Пн–Пт: 8:30 – 17:30</p>
+                </address>
+
+                <div class="map-box">
+                    <i class="fa-solid fa-location-dot map-pin" aria-hidden="true"></i>
+                    <a href="#footer-contacts" class="btn-card">Показать на карте</a>
+                </div>
+            </section>
+
+        </aside>
+    </div>
+
+    <footer id="footer-contacts" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-wrap-footer">
+                        <i class="fa-solid fa-graduation-cap logo-icon" aria-hidden="true"></i>
+                        <div>
+                            <div class="logo-top">
+                                <strong class="logo-abbr logo-abbr-sm">ПГТУ</strong>
+                                <span class="logo-fullname logo-fullname-sm">Поволжский государственный технологический университет</span>
+                            </div>
+                            <div class="logo-slogan">Радиотехнический факультет (РТФ)</div>
+                        </div>
+                    </div>
+
+                    <ul class="social-list">
+                        <li><a href="#footer-contacts" aria-label="ВКонтакте"><i class="fa-brands fa-vk" aria-hidden="true"></i></a></li>
+                        <li><a href="#footer-contacts" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></li>
+                        <li><a href="#footer-contacts" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+                        <li><a href="#footer-contacts" aria-label="Дзен"><i class="fa-solid fa-play" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Разделы</h2>
+                    <ul class="footer-links">
+                        <li><a href="#about-faculty">О факультете</a></li>
+                        <li><a href="#programs">Образование</a></li>
+                        <li><a href="#departments">Наука</a></li>
+                        <li><a href="#events">Студенческая жизнь</a></li>
+                        <li><a href="#news">Новости</a></li>
+                        <li><a href="#footer-contacts">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h2>Полезные ссылки</h2>
+                    <ul class="footer-links">
+                        <li><a href="#programs">Поступление</a></li>
+                        <li><a href="#programs">Расписание</a></li>
+                        <li><a href="#events">Электронная среда</a></li>
+                        <li><a href="#departments">Библиотека</a></li>
+                        <li><a href="#about-faculty">Документы</a></li>
+                        <li><a href="#footer-contacts">Карта сайта</a></li>
+                    </ul>
+                </div>
+
+                <blockquote class="footer-quote">
+                    <p>«Технологии меняют мир, а мы готовим тех, кто его создаёт»</p>
+                </blockquote>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <time datetime="2026">2026</time> Радиотехнический факультет ПГТУ, г. Йошкар-Ола. Все права защищены.</p>
+                <ul class="legal-links">
+                    <li><a href="#footer-contacts">Политика конфиденциальности</a></li>
+                    <li><a href="#footer-contacts">Пользовательское соглашение</a></li>
+                    <li><a href="#footer-contacts"><i class="fa-regular fa-eye" aria-hidden="true"></i> Версия для слабовидящих</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
