@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineWorld — Подборка фильмов и кинопостеры</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="CineWorld — на главную">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">CineWorld</span>
+          <span class="brand-tagline">Кино, которое вдохновляет</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link is-active">Главная</a></li>
+          <li><a href="#popular" class="nav-link">Фильмы</a></li>
+          <li><a href="#upcoming" class="nav-link">Скоро в кино</a></li>
+          <li><a href="#popular" class="nav-link">Подборки</a></li>
+          <li><a href="#upcoming" class="nav-link">Трейлеры</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#newsletter" class="icon-btn" aria-label="Поиск и подписка">🔍</a>
+        <a href="#newsletter" class="btn btn-primary btn-sm">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Главный баннер / герой -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <img
+        src="images/hero-banner.jpg"
+        alt="Главный постер фильма Джон Уик 4"
+        class="hero-bg"
+      >
+      <div class="container hero-content">
+        <span class="hero-badge">Новый фильм</span>
+        <h1 id="hero-title" class="hero-title">
+          Джон Уик 4
+          <span>Больше, чем возмездие</span>
+        </h1>
+        <p class="hero-description">
+          Легенда возвращается. Новая глава. Больше экшена. Больше опасности. Больше свободы.
+        </p>
+
+        <div class="hero-meta" aria-label="Информация о фильме">
+          <span>2 ч 49 мин</span>
+          <span>Боевик, Триллер</span>
+          <span>США, 2023</span>
+          <span class="age-rating">18+</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#popular" class="btn btn-primary">▶ Смотреть трейлер</a>
+          <a href="#popular" class="btn btn-outline">Подробнее</a>
+        </div>
+      </div>
+
+      <aside class="hero-quote" aria-label="Цитата из фильма">
+        <p>Свобода всегда имеет цену</p>
+      </aside>
+    </section>
+
+    <!-- Популярные фильмы -->
+    <section id="popular" class="section" aria-labelledby="popular-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="popular-title" class="section-title">Популярные фильмы</h2>
+          <a href="#upcoming" class="section-link">Смотреть все →</a>
+        </div>
+
+        <div class="movies-grid">
+          <article class="movie-card" tabindex="0">
+            <div class="movie-poster">
+              <img
+                src="images/dune-2.jpg"
+                alt="Постер фильма Дюна: Часть вторая"
+              >
+              <span class="poster-rating" aria-label="Рейтинг 8.6">★ 8.6</span>
+              <div class="poster-overlay">
+                <p class="poster-synopsis">
+                  Пол Атрейдес объединяется с Чани и фрименами, чтобы отомстить заговорщикам.
+                </p>
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Смотреть трейлер</a>
+              </div>
+            </div>
+            <div class="movie-body">
+              <h3 class="movie-title">Дюна: Часть вторая</h3>
+              <p class="movie-genre">Фантастика, Приключения</p>
+              <div class="movie-footer">
+                <span class="rating-value">★ 8.6</span>
+                <span class="movie-age">16+</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card" tabindex="0">
+            <div class="movie-poster">
+              <img
+                src="images/oppenheimer.jpg"
+                alt="Постер фильма Оппенгеймер"
+              >
+              <span class="poster-rating" aria-label="Рейтинг 8.4">★ 8.4</span>
+              <div class="poster-overlay">
+                <p class="poster-synopsis">
+                  История жизни Дж. Роберта Оппенгеймера и создания первого ядерного оружия.
+                </p>
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Смотреть трейлер</a>
+              </div>
+            </div>
+            <div class="movie-body">
+              <h3 class="movie-title">Оппенгеймер</h3>
+              <p class="movie-genre">Биография, Драма</p>
+              <div class="movie-footer">
+                <span class="rating-value">★ 8.4</span>
+                <span class="movie-age">18+</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card" tabindex="0">
+            <div class="movie-poster">
+              <img
+                src="images/barbie.jpg"
+                alt="Постер фильма Барби"
+              >
+              <span class="poster-rating" aria-label="Рейтинг 7.2">★ 7.2</span>
+              <div class="poster-overlay">
+                <p class="poster-synopsis">
+                  Барби отправляется в реальный мир, чтобы понять, кто она на самом деле.
+                </p>
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Смотреть трейлер</a>
+              </div>
+            </div>
+            <div class="movie-body">
+              <h3 class="movie-title">Барби</h3>
+              <p class="movie-genre">Комедия, Приключения</p>
+              <div class="movie-footer">
+                <span class="rating-value">★ 7.2</span>
+                <span class="movie-age">12+</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card" tabindex="0">
+            <div class="movie-poster">
+              <img
+                src="images/guardians-3.jpg"
+                alt="Постер фильма Стражи Галактики 3"
+              >
+              <span class="poster-rating" aria-label="Рейтинг 8.1">★ 8.1</span>
+              <div class="poster-overlay">
+                <p class="poster-synopsis">
+                  Команда отправляется в опасную миссию, чтобы спасти жизнь близкого друга.
+                </p>
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Смотреть трейлер</a>
+              </div>
+            </div>
+            <div class="movie-body">
+              <h3 class="movie-title">Стражи Галактики 3</h3>
+              <p class="movie-genre">Фантастика, Боевик</p>
+              <div class="movie-footer">
+                <span class="rating-value">★ 8.1</span>
+                <span class="movie-age">16+</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Скоро в кино -->
+    <section id="upcoming" class="section section-alt" aria-labelledby="upcoming-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="upcoming-title" class="section-title">Скоро в кино</h2>
+          <a href="#newsletter" class="section-link">Все премьеры →</a>
+        </div>
+
+        <div class="upcoming-grid">
+          <article class="upcoming-card" tabindex="0">
+            <div class="upcoming-poster">
+              <img src="images/furiosa.jpg" alt="Постер фильма Фуриоса">
+              <div class="poster-overlay">
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Трейлер</a>
+              </div>
+            </div>
+            <div class="upcoming-body">
+              <h3 class="upcoming-title">Фуриоса</h3>
+              <time class="upcoming-date" datetime="2024-05-23">23 мая 2024</time>
+            </div>
+          </article>
+
+          <article class="upcoming-card" tabindex="0">
+            <div class="upcoming-poster">
+              <img src="images/inside-out-2.jpg" alt="Постер фильма Головоломка 2">
+              <div class="poster-overlay">
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Трейлер</a>
+              </div>
+            </div>
+            <div class="upcoming-body">
+              <h3 class="upcoming-title">Головоломка 2</h3>
+              <time class="upcoming-date" datetime="2024-06-14">14 июня 2024</time>
+            </div>
+          </article>
+
+          <article class="upcoming-card" tabindex="0">
+            <div class="upcoming-poster">
+              <img src="images/quiet-place-day-one.jpg" alt="Постер фильма Тихое место: День 1">
+              <div class="poster-overlay">
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Трейлер</a>
+              </div>
+            </div>
+            <div class="upcoming-body">
+              <h3 class="upcoming-title">Тихое место: День 1</h3>
+              <time class="upcoming-date" datetime="2024-06-28">28 июня 2024</time>
+            </div>
+          </article>
+
+          <article class="upcoming-card" tabindex="0">
+            <div class="upcoming-poster">
+              <img src="images/deadpool-wolverine.jpg" alt="Постер фильма Дэдпул и Росомаха">
+              <div class="poster-overlay">
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Трейлер</a>
+              </div>
+            </div>
+            <div class="upcoming-body">
+              <h3 class="upcoming-title">Дэдпул и Росомаха</h3>
+              <time class="upcoming-date" datetime="2024-07-26">26 июля 2024</time>
+            </div>
+          </article>
+
+          <article class="upcoming-card" tabindex="0">
+            <div class="upcoming-poster">
+              <img src="images/gladiator-2.jpg" alt="Постер фильма Гладиатор II">
+              <div class="poster-overlay">
+                <a href="#newsletter" class="btn btn-primary btn-sm">▶ Трейлер</a>
+              </div>
+            </div>
+            <div class="upcoming-body">
+              <h3 class="upcoming-title">Гладиатор II</h3>
+              <time class="upcoming-date" datetime="2024-11-22">22 ноября 2024</time>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer id="newsletter" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">CineWorld</span>
+            <span class="brand-tagline">Кино, которое вдохновляет</span>
+          </span>
+        </a>
+        <p class="footer-copy">© 2025 CineWorld. Все права защищены.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="#hero">Главная</a></li>
+          <li><a href="#popular">Фильмы</a></li>
+          <li><a href="#upcoming">Скоро в кино</a></li>
+          <li><a href="#popular">Подборки</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="#top">О нас</a></li>
+          <li><a href="#popular">Блог</a></li>
+          <li><a href="#newsletter">Контакты</a></li>
+          <li><a href="#top">Правила</a></li>
+        </ul>
+      </div>
+
+      <form class="footer-subscribe" action="#" method="post">
+        <h3>Подписка на новости</h3>
+        <p>Будьте в курсе новых фильмов и специальных предложений.</p>
+        <div class="subscribe-row">
+          <label for="newsletter-email" class="visually-hidden">Ваш e-mail</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            name="email"
+            placeholder="Ваш email"
+            required
+          >
+          <button type="submit" class="btn btn-accent">Подписаться</button>
+        </div>
+      </form>
+    </div>
+  </footer>
+</body>
+</html>
