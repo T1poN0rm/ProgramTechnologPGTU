@@ -1,51 +1,19 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Дорожные знаки</title>
-    <link rel="stylesheet" href="https://jquery.com">
-    <script src="https://jquery.com"></script>
-    <script src="https://jquery.com"></script>
-
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
     <style>
-        .tooltip {
-            position: relative;
-        }
-
-        .tooltip .ui-tooltip {
-            position: absolute;
-            background-color: #fff;
-            border: 1px solid #ddd;
-            padding: 5px;
-            z-index: 1;
-        }
-
-        img {
-            width: 100px;
-            margin-right: 10px;
-            cursor: pointer;
-        }
+        .tooltip { position: relative; display: inline-block; margin: 5px; }
+        .tooltip .ui-tooltip { position: absolute; background-color: #fff; border: 1px solid #ddd; padding: 5px; z-index: 1; }
+        img { width: 80px; height: auto; }
     </style>
-
-    <script>
-        $(function () {
-            $(document).tooltip({
-                items: "img",
-                content: function () {
-                    var $element = $(this);
-                    if ($element.is("img")) {
-                        return $element.data('hint');
-                    }
-                }
-            });
-        });
-    </script>
 </head>
-
 <body>
-
+    <h2>Дорожные знаки</h2>
     <p>
         <img src="signs/1_11_1.svg" class="tooltip" data-hint="1.11.1 Опасный поворот (направо)"
             alt="Опасный поворот направо">
@@ -67,7 +35,9 @@
         <img src="signs/1_10.svg" class="tooltip" data-hint="1.10 Выезд на набережную" alt="Выезд на набережную">
         <img src="signs/1_15.svg" class="tooltip" data-hint="1.15 Скользкая дорога" alt="Скользкая дорога">
     </p>
-
+    
+    <script>
+        $(function () { $(document).tooltip({ items: "img", content: function () { return $(this).data('hint'); } }); });
+    </script>
 </body>
-
 </html>
