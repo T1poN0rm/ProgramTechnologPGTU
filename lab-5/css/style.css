@@ -22,7 +22,6 @@ body {
     background-color: var(--bg-page);
     color: var(--text-main);
     line-height: 1.5;
-    overflow-x: hidden;
 }
 
 a {
@@ -49,8 +48,9 @@ img {
     white-space: nowrap;
 }
 
+/* Единый центрированный контейнер для header, nav, main/aside и footer */
 .container {
-    max-width: 1220px;
+    width: 1220px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -169,7 +169,6 @@ img {
     border: none;
     padding: 0 14px;
     cursor: pointer;
-    transition: background-color 0.25s ease;
 }
 
 .search-form button:hover,
@@ -184,8 +183,15 @@ img {
     background-color: var(--navy);
 }
 
+.nav-inner {
+    display: flex;
+    justify-content: center;
+}
+
 .nav-list {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
 }
 
@@ -195,7 +201,7 @@ img {
     color: var(--white);
     font-size: 14px;
     font-weight: 500;
-    transition: background-color 0.25s ease;
+    text-align: center;
 }
 
 .nav-list li a:hover,
@@ -283,7 +289,6 @@ img {
     color: var(--white);
     font-weight: 700;
     border-radius: 6px;
-    transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .btn-primary {
@@ -302,7 +307,6 @@ img {
 .btn-primary:focus,
 .btn-card:focus {
     background-color: var(--blue-dark);
-    transform: translateY(-2px);
     outline: 2px solid var(--white);
     outline-offset: 2px;
 }
@@ -386,12 +390,14 @@ img {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
+    align-items: stretch;
 }
 
 .cards-grid-4 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
+    align-items: stretch;
 }
 
 .info-card,
@@ -401,12 +407,10 @@ img {
     border: 1px solid var(--border-light);
     border-radius: 8px;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .info-card:hover,
 .news-card:hover {
-    transform: translateY(-3px);
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
 }
 
@@ -492,6 +496,7 @@ img {
     font-size: 17px;
     color: var(--navy);
     margin-bottom: 14px;
+    text-align: center;
 }
 
 .important-list {
@@ -509,7 +514,6 @@ img {
     border-radius: 6px;
     font-size: 13px;
     font-weight: 700;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .important-list li a i {
@@ -566,7 +570,7 @@ img {
 
 .sidebar-more {
     display: block;
-    text-align: right;
+    text-align: center;
     margin-top: 4px;
 }
 
@@ -622,6 +626,7 @@ img {
     gap: 24px;
     padding-bottom: 24px;
     border-bottom: 1px solid var(--border-light);
+    align-items: start;
 }
 
 .social-list {
@@ -639,7 +644,6 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.25s ease;
 }
 
 .social-list li a:hover,
@@ -671,6 +675,7 @@ img {
     font-size: 14px;
     font-weight: 700;
     color: var(--navy);
+    text-align: center;
     align-self: center;
 }
 
@@ -678,7 +683,6 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 12px;
     padding-top: 16px;
     font-size: 12px;
@@ -688,51 +692,4 @@ img {
 .legal-links {
     display: flex;
     gap: 18px;
-    flex-wrap: wrap;
-}
-
-/* Адаптивность */
-@media (max-width: 992px) {
-    .page-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .sidebar {
-        order: 2;
-    }
-
-    .cards-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .header-right {
-        align-items: flex-start;
-        width: 100%;
-    }
-
-    .search-form {
-        width: 100%;
-    }
-
-    .hero-section {
-        grid-template-columns: 1fr;
-        padding: 24px;
-    }
-
-    .cards-grid-3,
-    .cards-grid-4,
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
 }
