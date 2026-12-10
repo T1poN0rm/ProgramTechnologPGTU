@@ -73,10 +73,18 @@ a {
   white-space: nowrap;
 }
 
-/* Единая ширина всех блоков страницы (~95% экрана) */
-.container {
-  width: min(1820px, 95vw);
+/* Все блоки (шапка, баннер с фоном, секции, подвал) сжимаются и центрируются вместе с текстом */
+.site-header,
+.hero,
+.section,
+.site-footer {
+  width: min(1200px, 95vw);
   margin-inline: auto;
+}
+
+.container {
+  width: 100%;
+  padding-inline: clamp(16px, 2.5vw, 32px);
 }
 
 /* Шапка сайта */
@@ -84,7 +92,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: linear-gradient(180deg, rgba(11, 15, 25, 0.95), rgba(11, 15, 25, 0.8));
+  background: linear-gradient(180deg, rgba(11, 15, 25, 0.96), rgba(11, 15, 25, 0.88));
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -100,6 +108,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -177,6 +186,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
@@ -250,11 +260,13 @@ a {
 /* Главный баннер */
 .hero {
   position: relative;
-  min-height: 500px;
+  min-height: 480px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-top: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
 }
 
 .hero-bg {
@@ -288,7 +300,7 @@ a {
 }
 
 .hero-content {
-  max-width: 640px;
+  max-width: 600px;
   padding-block: 56px;
 }
 
@@ -350,7 +362,7 @@ a {
 }
 
 .hero-quote {
-  max-width: 220px;
+  max-width: 190px;
   text-align: right;
   font-style: italic;
   color: rgba(255, 255, 255, 0.85);
@@ -374,13 +386,14 @@ a {
 
 /* Секции и сетки */
 .section {
-  padding-block: 56px;
+  margin-top: 24px;
+  padding-block: 48px;
 }
 
 .section-alt {
   background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
 }
 
 .section-header {
@@ -422,13 +435,13 @@ a {
 
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 24px;
 }
 
 .upcoming-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 20px;
 }
 
@@ -585,8 +598,12 @@ a {
 
 /* Подвал и форма подписки */
 .site-footer {
+  margin-top: 24px;
+  margin-bottom: 24px;
   padding-block: 48px;
-  background-color: var(--bg-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
 }
 
 .footer-grid {
@@ -644,7 +661,7 @@ a {
   padding: 10px 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-main);
   color: var(--text-main);
   font-size: 0.9rem;
 }
