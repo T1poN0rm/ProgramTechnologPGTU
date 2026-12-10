@@ -73,8 +73,9 @@ a {
   white-space: nowrap;
 }
 
+/* Ширина контента ~95% экрана */
 .container {
-  width: min(1200px, 100% - 32px);
+  width: min(1820px, 95vw);
   margin-inline: auto;
 }
 
@@ -249,7 +250,7 @@ a {
 /* Главный баннер */
 .hero {
   position: relative;
-  min-height: 480px;
+  min-height: 500px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -280,7 +281,9 @@ a {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+  max-width: 640px;
+  margin-inline: 0;
+  margin-left: 2.5vw;
   padding-block: 56px;
 }
 
@@ -345,8 +348,8 @@ a {
   position: relative;
   z-index: 2;
   margin-left: auto;
-  margin-right: clamp(16px, 5vw, 64px);
-  max-width: 170px;
+  margin-right: 2.5vw;
+  max-width: 190px;
   text-align: right;
   font-style: italic;
   color: rgba(255, 255, 255, 0.85);
@@ -414,13 +417,13 @@ a {
 
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
 }
 
 .upcoming-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
 }
 
@@ -661,6 +664,10 @@ a {
   .nav-list {
     flex-wrap: nowrap;
     gap: 16px;
+  }
+
+  .hero-content {
+    margin-left: 2.5vw;
   }
 
   .hero-quote {
