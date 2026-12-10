@@ -73,7 +73,7 @@ a {
   white-space: nowrap;
 }
 
-/* Ширина контента ~95% экрана */
+/* Единая ширина всех блоков страницы (~95% экрана) */
 .container {
   width: min(1820px, 95vw);
   margin-inline: auto;
@@ -278,12 +278,17 @@ a {
   );
 }
 
-.hero-content {
+.hero-inner {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero-content {
   max-width: 640px;
-  margin-inline: 0;
-  margin-left: 2.5vw;
   padding-block: 56px;
 }
 
@@ -345,14 +350,14 @@ a {
 }
 
 .hero-quote {
-  position: relative;
-  z-index: 2;
-  margin-left: auto;
-  margin-right: 2.5vw;
-  max-width: 190px;
+  max-width: 220px;
   text-align: right;
   font-style: italic;
   color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-quote p {
+  margin: 0;
 }
 
 .hero-quote p::before {
@@ -664,10 +669,6 @@ a {
   .nav-list {
     flex-wrap: nowrap;
     gap: 16px;
-  }
-
-  .hero-content {
-    margin-left: 2.5vw;
   }
 
   .hero-quote {
