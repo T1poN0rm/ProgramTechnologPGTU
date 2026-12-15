@@ -1,0 +1,819 @@
+/* ================= БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС ================= */
+:root {
+  --color-primary: #0057ff;
+  --color-primary-dark: #0040bf;
+  --color-dark: #0f172a;
+  --color-text: #334155;
+  --color-muted: #64748b;
+  --color-bg: #f8fafc;
+  --color-white: #ffffff;
+  --color-border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --container: 1240px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-dark);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ================= СКРЫТЫЕ ЭЛЕМЕНТЫ УПРАВЛЕНИЯ ================= */
+.view-radio,
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ================= HEADER (Flexbox + sticky) ================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: transparent;
+  padding: 12px 20px 0;
+}
+
+.header__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.nav__list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav__link {
+  color: var(--color-text);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav__link:hover {
+  color: var(--color-primary);
+}
+
+/* Переключатель Desktop/Mobile */
+.view-switcher {
+  display: flex;
+  background: var(--color-border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.view-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Подсветка активной кнопки через :checked + ~ */
+#view-desktop:checked ~ .header .view-btn--desktop,
+#view-mobile:checked ~ .header .view-btn--mobile {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  font-size: 1.1rem;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(0, 87, 255, 0.25);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn--ghost,
+.btn--outline {
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-dark);
+}
+
+.btn--white {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.btn--small {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.burger {
+  display: none;
+  font-size: 1.4rem;
+  padding: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ================= ОСНОВНАЯ СЕТКА LAYOUT (CSS Grid) ================= */
+.layout {
+  max-width: var(--container);
+  margin: 24px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 86px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.sidebar__title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar__link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--color-text);
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar__link:hover,
+.sidebar__link.is-current {
+  background: rgba(0, 87, 255, 0.08);
+  color: var(--color-primary);
+}
+
+/* ================= HERO ================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.hero__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.hero__title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.15;
+  margin: 10px 0 14px;
+}
+
+.hero__desc {
+  color: var(--color-text);
+  margin-bottom: 20px;
+  max-width: 48ch;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.hero__stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.stat__value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.stat__label {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.hero__media {
+  position: relative;
+}
+
+.hero__img {
+  border-radius: var(--radius);
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.hero__note {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--color-white);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+/* ================= СЕКЦИИ ================= */
+.section {
+  margin-bottom: 36px;
+}
+
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section__title {
+  font-size: 1.4rem;
+}
+
+.link-more {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ================= КАТАЛОГ КУРСОВ (CSS Grid) ================= */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
+
+.course-card__media {
+  position: relative;
+  height: 150px;
+  background: #e2e8f0;
+}
+
+.course-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-card__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.course-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+.course-card__title {
+  font-size: 1.08rem;
+}
+
+.course-card__desc {
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.course-card__meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  flex-wrap: wrap;
+}
+
+.course-card__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  flex: 1 1 auto;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: inherit;
+}
+
+.progress-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.course-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.teacher-mini {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* ================= ПРОГРЕСС ОБУЧЕНИЯ ================= */
+.progress-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.progress-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.progress-card__label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.progress-card__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* ================= ПРЕПОДАВАТЕЛИ ================= */
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.teacher-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.teacher-card__img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+.teacher-card__name {
+  font-size: 1rem;
+}
+
+.teacher-card__role {
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.teacher-card__bio {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* ================= РАСПИСАНИЕ ================= */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+
+.schedule-item__date {
+  font-weight: 700;
+  color: var(--color-primary);
+  min-width: 64px;
+}
+
+.schedule-item__time {
+  font-weight: 600;
+  color: var(--color-text);
+  min-width: 56px;
+}
+
+.schedule-item__title {
+  flex: 1 1 auto;
+  font-weight: 500;
+}
+
+/* ================= CTA-БАННЕР ================= */
+.cta-banner {
+  background: linear-gradient(120deg, #0f172a, #1e3a8a);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.cta-banner__text h2 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.cta-banner__text p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background: transparent;
+  padding: 0 20px 20px;
+}
+
+.footer__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.footer__links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.footer__socials {
+  display: flex;
+  gap: 10px;
+}
+
+.footer__socials a {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.footer__copy {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  width: 100%;
+  text-align: center;
+}
+
+/* ================= АДАПТИВНОСТЬ (Media Queries) ================= */
+@media (max-width: 1024px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teachers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 8px 12px 0;
+  }
+
+  .header__inner {
+    padding: 10px 14px;
+  }
+
+  .nav {
+    display: none;
+    width: 100%;
+    order: 5;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  #nav-toggle:checked ~ .header .nav {
+    display: block;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .view-switcher {
+    order: 3;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .hero__img {
+    height: 220px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sidebar {
+    position: static;
+    padding: 14px;
+  }
+
+  .sidebar__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sidebar__link {
+    padding: 8px 12px;
+    background: var(--color-bg);
+    font-size: 0.86rem;
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .teachers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer {
+    padding: 0 12px 12px;
+  }
+
+  .footer__inner {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ================= РУЧНОЕ ПЕРЕКЛЮЧЕНИЕ MOBILE (через radio) ================= */
+#view-mobile:checked ~ .layout {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 480px;
+}
+
+#view-mobile:checked ~ .layout .sidebar {
+  position: static;
+}
+
+#view-mobile:checked ~ .layout .sidebar__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#view-mobile:checked ~ .layout .sidebar__link {
+  background: var(--color-bg);
+  font-size: 0.86rem;
+}
+
+#view-mobile:checked ~ .layout .hero {
+  grid-template-columns: 1fr;
+}
+
+#view-mobile:checked ~ .layout .courses-grid {
+  grid-template-columns: 1fr;
+}
+
+#view-mobile:checked ~ .layout .progress-cards {
+  grid-template-columns: 1fr;
+}
+
+#view-mobile:checked ~ .layout .teachers-grid {
+  grid-template-columns: 1fr;
+}
+
+#view-mobile:checked ~ .layout .schedule-item {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#view-mobile:checked ~ .layout .cta-banner {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#view-mobile:checked ~ .header .nav {
+  display: none;
+  width: 100%;
+  order: 5;
+}
+
+#view-mobile:checked ~ .header .burger {
+  display: block;
+}

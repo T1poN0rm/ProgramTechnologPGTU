@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCore — Онлайн-университет (Вариант 4)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Скрытые radio для ручного переключения Desktop / Mobile (чистый CSS) -->
+  <input type="radio" name="view-mode" id="view-desktop" class="view-radio" checked>
+  <input type="radio" name="view-mode" id="view-mobile" class="view-radio">
+
+  <!-- Скрытый checkbox для бургер-меню (чистый CSS) -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+  <!-- Верхняя панель / Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">🎓</span>
+        <span class="logo__text">EduCore</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="#courses" class="nav__link">Курсы</a></li>
+          <li><a href="#progress" class="nav__link">Прогресс</a></li>
+          <li><a href="#teachers" class="nav__link">Преподаватели</a></li>
+          <li><a href="#schedule" class="nav__link">Расписание</a></li>
+        </ul>
+      </nav>
+
+      <!-- Ручное переключение представления Desktop / Mobile -->
+      <div class="view-switcher" role="group" aria-label="Переключение представления">
+        <label for="view-desktop" class="view-btn view-btn--desktop">Desktop</label>
+        <label for="view-mobile" class="view-btn view-btn--mobile">Mobile</label>
+      </div>
+
+      <div class="header__actions">
+        <button type="button" class="icon-btn" aria-label="Поиск">🔍</button>
+        <a href="#login" class="btn btn--ghost">Войти</a>
+        <a href="#start" class="btn btn--primary">Начать обучение</a>
+        <label for="nav-toggle" class="burger" aria-label="Меню">☰</label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная сетка: Sidebar + Контент -->
+  <div class="layout" id="mainLayout">
+
+    <!-- Sidebar (на Desktop сбоку, на Mobile сверху) -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav" aria-label="Разделы обучения">
+        <h2 class="sidebar__title">Обучение</h2>
+        <ul class="sidebar__list">
+          <li><a href="#home" class="sidebar__link is-current">Главная</a></li>
+          <li><a href="#my-courses" class="sidebar__link">Мои курсы</a></li>
+          <li><a href="#all-courses" class="sidebar__link">Все курсы</a></li>
+          <li><a href="#progress" class="sidebar__link">Прогресс обучения</a></li>
+          <li><a href="#schedule" class="sidebar__link">Расписание</a></li>
+          <li><a href="#teachers" class="sidebar__link">Преподаватели</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="main">
+
+      <!-- Герой-секция -->
+      <section class="hero" id="home">
+        <div class="hero__content">
+          <span class="hero__eyebrow">ОНЛАЙН-ОБУЧЕНИЕ ДЛЯ БОЛЬШИХ ЦЕЛЕЙ</span>
+          <h1 class="hero__title">Знания открывают возможности</h1>
+          <p class="hero__desc">
+            Современные онлайн-курсы от экспертов индустрии. Учитесь в удобное время
+            и развивайтесь в своей профессии.
+          </p>
+          <div class="hero__actions">
+            <a href="#courses" class="btn btn--primary">Выбрать курс</a>
+            <a href="#about" class="btn btn--outline">Узнать больше</a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <strong class="stat__value">500+</strong>
+              <span class="stat__label">онлайн-курсов</span>
+            </div>
+            <div class="stat">
+              <strong class="stat__value">50 000+</strong>
+              <span class="stat__label">студентов</span>
+            </div>
+            <div class="stat">
+              <strong class="stat__value">4.8</strong>
+              <span class="stat__label">средняя оценка</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img src="images/hero-student.jpg" alt="Студентка за ноутбуком" class="hero__img">
+          <span class="hero__note">Учиться можно везде</span>
+        </div>
+      </section>
+
+      <!-- Заголовок и каталог курсов -->
+      <section class="section" id="courses">
+        <div class="section__head">
+          <h2 class="section__title">Популярные курсы</h2>
+          <a href="#all-courses" class="link-more">Смотреть все →</a>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <!-- Карточка 1 -->
+          <article class="course-card" data-course="web">
+            <div class="course-card__media">
+              <img src="images/course-web.jpg" alt="Веб-разработка">
+              <span class="course-card__badge">Хит</span>
+            </div>
+            <div class="course-card__body">
+              <h3 class="course-card__title">Веб-разработка</h3>
+              <p class="course-card__desc">От основ до реальных проектов</p>
+              <div class="course-card__meta">
+                <span>⏱ 12 часов</span>
+                <span>📶 Начальный</span>
+              </div>
+              <div class="course-card__progress">
+                <div class="progress-bar"><span style="width: 65%"></span></div>
+                <span class="progress-text">65%</span>
+              </div>
+              <div class="course-card__footer">
+                <span class="teacher-mini">Иван Петров</span>
+                <button type="button" class="btn btn--small btn--primary">Продолжить</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="course-card" data-course="data">
+            <div class="course-card__media">
+              <img src="images/course-data.jpg" alt="Аналитика данных">
+            </div>
+            <div class="course-card__body">
+              <h3 class="course-card__title">Аналитика данных</h3>
+              <p class="course-card__desc">Работа с данными и их визуализация</p>
+              <div class="course-card__meta">
+                <span>⏱ 18 часов</span>
+                <span>📶 Средний</span>
+              </div>
+              <div class="course-card__progress">
+                <div class="progress-bar"><span style="width: 30%"></span></div>
+                <span class="progress-text">30%</span>
+              </div>
+              <div class="course-card__footer">
+                <span class="teacher-mini">Анна Смирнова</span>
+                <button type="button" class="btn btn--small btn--outline">Открыть курс</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="course-card" data-course="uxui">
+            <div class="course-card__media">
+              <img src="images/course-uxui.jpg" alt="UX/UI дизайн">
+            </div>
+            <div class="course-card__body">
+              <h3 class="course-card__title">UX/UI дизайн</h3>
+              <p class="course-card__desc">Проектирование удобных интерфейсов</p>
+              <div class="course-card__meta">
+                <span>⏱ 14 часов</span>
+                <span>📶 Средний</span>
+              </div>
+              <div class="course-card__progress">
+                <div class="progress-bar"><span style="width: 0%"></span></div>
+                <span class="progress-text">0%</span>
+              </div>
+              <div class="course-card__footer">
+                <span class="teacher-mini">Мария Козлова</span>
+                <button type="button" class="btn btn--small btn--outline">Начать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Блок Прогресс обучения -->
+      <section class="section progress-section" id="progress">
+        <div class="section__head">
+          <h2 class="section__title">Прогресс обучения</h2>
+        </div>
+        <div class="progress-cards">
+          <div class="progress-card">
+            <span class="progress-card__label">Завершено курсов</span>
+            <strong class="progress-card__value">3 / 5</strong>
+            <div class="progress-bar"><span style="width: 60%"></span></div>
+          </div>
+          <div class="progress-card">
+            <span class="progress-card__label">Общий процент</span>
+            <strong class="progress-card__value">48%</strong>
+            <div class="progress-bar"><span style="width: 48%"></span></div>
+          </div>
+          <div class="progress-card">
+            <span class="progress-card__label">Часов в обучении</span>
+            <strong class="progress-card__value">26 ч</strong>
+            <div class="progress-bar"><span style="width: 75%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секция Преподаватели -->
+      <section class="section" id="teachers">
+        <div class="section__head">
+          <h2 class="section__title">Почему выбирают EduCore</h2>
+        </div>
+        <div class="teachers-grid">
+          <article class="teacher-card">
+            <img src="images/teacher-1.jpg" alt="Иван Петров" class="teacher-card__img">
+            <h3 class="teacher-card__name">Иван Петров</h3>
+            <p class="teacher-card__role">Веб-разработка</p>
+            <p class="teacher-card__bio">Практикующий разработчик, 8 лет опыта.</p>
+          </article>
+          <article class="teacher-card">
+            <img src="images/teacher-2.jpg" alt="Анна Смирнова" class="teacher-card__img">
+            <h3 class="teacher-card__name">Анна Смирнова</h3>
+            <p class="teacher-card__role">Аналитика данных</p>
+            <p class="teacher-card__bio">Data Scientist, руководитель проектов.</p>
+          </article>
+          <article class="teacher-card">
+            <img src="images/teacher-3.jpg" alt="Мария Козлова" class="teacher-card__img">
+            <h3 class="teacher-card__name">Мария Козлова</h3>
+            <p class="teacher-card__role">UX/UI дизайн</p>
+            <p class="teacher-card__bio">Продуктовый дизайнер, ментор.</p>
+          </article>
+          <article class="teacher-card">
+            <img src="images/teacher-4.jpg" alt="Дмитрий Орлов" class="teacher-card__img">
+            <h3 class="teacher-card__name">Дмитрий Орлов</h3>
+            <p class="teacher-card__role">Карьера</p>
+            <p class="teacher-card__bio">HR-эксперт, помогает с трудоустройством.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Расписание -->
+      <section class="section" id="schedule">
+        <div class="section__head">
+          <h2 class="section__title">Ближайшие занятия</h2>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <span class="schedule-item__date">12 мая</span>
+            <span class="schedule-item__time">18:00</span>
+            <span class="schedule-item__title">Веб-разработка: Основы HTML/CSS</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-item__date">14 мая</span>
+            <span class="schedule-item__time">19:30</span>
+            <span class="schedule-item__title">Аналитика данных: Введение в SQL</span>
+          </li>
+          <li class="schedule-item">
+            <span class="schedule-item__date">16 мая</span>
+            <span class="schedule-item__time">17:00</span>
+            <span class="schedule-item__title">UX/UI: Исследование пользователей</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CTA-баннер -->
+      <section class="cta-banner">
+        <div class="cta-banner__text">
+          <h2>Начните учиться уже сегодня</h2>
+          <p>Получите доступ к сотням курсов и станьте на шаг ближе к своим целям.</p>
+        </div>
+        <a href="#start" class="btn btn--white">Начать обучение</a>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">🎓</span>
+        <span class="logo__text">EduCore</span>
+      </a>
+      <ul class="footer__links">
+        <li><a href="#courses">Курсы</a></li>
+        <li><a href="#teachers">Преподаватели</a></li>
+        <li><a href="#schedule">Расписание</a></li>
+      </ul>
+      <div class="footer__socials">
+        <a href="#" aria-label="VK">VK</a>
+        <a href="#" aria-label="Telegram">TG</a>
+      </div>
+      <p class="footer__copy">© 2025 EduCore. Все права защищены.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
