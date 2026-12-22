@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин одежды — Стильные образы для любого случая</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 1, 2. Боковое меню навигации -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-block">
+        <div class="logo-icon">🛍️</div>
+        <div>
+          <h1 class="logo-title">Магазин одежды</h1>
+          <p class="logo-subtitle">Стильные образы для любого случая</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Навигационное меню">
+        <button class="nav-item active" data-nav="catalog">
+          <span class="nav-icon">🏠</span>
+          <span>Главная</span>
+          <span class="nav-badge" id="navCatalogBadge">2</span>
+        </button>
+        <button class="nav-item" data-nav="all-catalog">
+          <span class="nav-icon">👕</span>
+          <span>Каталог</span>
+        </button>
+        <button class="nav-item" data-nav="sales">
+          <span class="nav-icon">%</span>
+          <span>Акции</span>
+        </button>
+        <button class="nav-item" data-nav="favorites">
+          <span class="nav-icon">♡</span>
+          <span>Избранное</span>
+        </button>
+        <button class="nav-item" data-nav="cart">
+          <span class="nav-icon">🛒</span>
+          <span>Корзина</span>
+          <span class="nav-badge badge-red" id="navCartBadge">3</span>
+        </button>
+        <button class="nav-item" data-nav="orders">
+          <span class="nav-icon">📦</span>
+          <span>Мои заказы</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+          <span class="nav-icon">👤</span>
+          <span>Профиль</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Настройки</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Основная область -->
+    <div class="main-wrapper">
+      <!-- Верхняя шапка: 3. Заголовок, 5. Поиск и избранное/корзина -->
+      <header class="top-header">
+        <div class="header-left">
+          <h2 class="page-title" id="pageTitle">Магазин одежды</h2>
+          <p class="page-subtitle" id="pageSubtitle">Стильные образы для любого случая</p>
+        </div>
+
+        <div class="header-search">
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Поиск товаров..." 
+            aria-label="Поиск товаров"
+          >
+          <button class="search-btn" id="searchBtn" aria-label="Найти">🔍</button>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="headerFavBtn" title="Избранное">
+            ♡
+            <span class="counter-badge" id="favCountBadge">0</span>
+          </button>
+          <button class="icon-btn" id="headerCartBtn" title="Корзина">
+            🛒
+            <span class="counter-badge badge-red" id="cartCountBadge">0</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">☰</button>
+        </div>
+      </header>
+
+      <!-- 4. Категории товаров -->
+      <section class="category-tabs" id="categoryTabs" aria-label="Категории товаров">
+        <button class="tab-btn active" data-category="all">Все товары (10)</button>
+        <button class="tab-btn" data-category="women">Женская одежда</button>
+        <button class="tab-btn" data-category="men">Мужская одежда</button>
+        <button class="tab-btn" data-category="shoes">Обувь</button>
+        <button class="tab-btn" data-category="accessories">Аксессуары</button>
+        <button class="tab-btn" data-category="socks">Носки</button>
+        <button class="tab-btn" data-category="sales">Скидки</button>
+      </section>
+
+      <!-- Уведомление о результате действий -->
+      <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+      <!-- Основной контент: Фильтры + Товары -->
+      <div class="content-area">
+        <!-- 6. Фильтры -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="filters-header">
+            <h3>Фильтры</h3>
+            <button class="link-btn" id="resetFiltersBtn">Сбросить все</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Категория</h4>
+            <div id="categoryFilters" class="filter-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Размер</h4>
+            <div class="size-grid" id="sizeFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Цвет</h4>
+            <div class="color-list" id="colorFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Цена</h4>
+            <div class="price-display">
+              <span id="priceMinLabel">0 ₽</span>
+              <span id="priceMaxLabel">15 000 ₽</span>
+            </div>
+            <div class="price-sliders">
+              <input type="range" id="priceMinRange" min="0" max="15000" step="500" value="0">
+              <input type="range" id="priceMaxRange" min="0" max="15000" step="500" value="15000">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Бренд</h4>
+            <div id="brandFilters" class="filter-list"></div>
+          </div>
+        </aside>
+
+        <!-- Каталог товаров -->
+        <main class="products-section">
+          <div class="catalog-toolbar">
+            <div class="toolbar-left">
+              <span class="found-count" id="foundCount">Найдено 10 товаров</span>
+              <button class="btn-outline btn-sm" id="openFiltersModalBtn">Фильтры (расширенные)</button>
+            </div>
+
+            <div class="toolbar-right">
+              <select id="sortSelect" class="sort-select" aria-label="Сортировка">
+                <option value="popular">Сначала популярные</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="rating">По рейтингу</option>
+                <option value="discount">По размеру скидки</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="Вид отображения">
+                <button class="view-btn active" id="gridViewBtn" title="Сетка">☷</button>
+                <button class="view-btn" id="listViewBtn" title="Список">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Сетка товаров (12. Карточка товара) -->
+          <div class="products-grid" id="productsGrid"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Корзина (боковая панель) -->
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина">
+    <div class="drawer-header">
+      <h3>Корзина (<span id="cartDrawerCount">0</span>)</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" class="promo-input" placeholder="Промокод (SALE10)">
+        <button class="btn-outline btn-sm" id="applyPromoBtn">Применить</button>
+      </div>
+      <div class="promo-message" id="promoMessage"></div>
+
+      <div class="summary-row">
+        <span>Товары (<span id="cartTotalItems">0</span>)</span>
+        <span id="cartSubtotal">0 ₽</span>
+      </div>
+      <div class="summary-row discount-row">
+        <span>Скидка</span>
+        <span id="cartDiscount">0 ₽</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Итого</span>
+        <span id="cartTotal">0 ₽</span>
+      </div>
+
+      <button class="btn-primary btn-block" id="checkoutBtn">Оформить заказ →</button>
+    </div>
+  </aside>
+
+  <!-- 9. Модальное окно просмотра товара -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="modal modal-product" id="productModal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeProductModalBtn" aria-label="Закрыть">✕</button>
+      <div class="product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 10. Модальное окно расширенных фильтров -->
+  <div class="modal-overlay" id="filtersModalOverlay">
+    <div class="modal modal-filters" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <h3>Фильтры (расширенные)</h3>
+        <button class="modal-close-inline" id="closeFiltersModalBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-filters-body">
+        <div class="filter-group">
+          <h4>Категория</h4>
+          <div id="modalCategoryFilters" class="filter-list"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Цена</h4>
+          <div class="price-display">
+            <span id="modalPriceMinLabel">0 ₽</span>
+            <span id="modalPriceMaxLabel">15 000 ₽</span>
+          </div>
+          <div class="price-sliders">
+            <input type="range" id="modalPriceMinRange" min="0" max="15000" step="500" value="0">
+            <input type="range" id="modalPriceMaxRange" min="0" max="15000" step="500" value="15000">
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Размер</h4>
+          <div class="size-grid" id="modalSizeFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Бренд</h4>
+          <div id="modalBrandFilters" class="filter-list"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Цвет</h4>
+          <div class="color-list" id="modalColorFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Особенности</h4>
+          <div id="modalFeatureFilters" class="filter-list"></div>
+        </div>
+      </div>
+      <div class="modal-filters-footer">
+        <button class="btn-outline" id="modalResetFiltersBtn">Сбросить все</button>
+        <button class="btn-primary" id="modalApplyFiltersBtn">Применить фильтры</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11, 12. Мобильная нижняя навигация -->
+  <nav class="mobile-bottom-nav" aria-label="Мобильная навигация">
+    <button class="mobile-nav-item active" data-nav="catalog">
+      <span>🏠</span>
+      <small>Главная</small>
+    </button>
+    <button class="mobile-nav-item" data-nav="all-catalog">
+      <span>👕</span>
+      <small>Каталог</small>
+    </button>
+    <button class="mobile-nav-item" data-nav="favorites">
+      <span>♡</span>
+      <small>Избранное</small>
+    </button>
+    <button class="mobile-nav-item" data-nav="cart">
+      <span>🛒</span>
+      <small>Корзина</small>
+    </button>
+    <button class="mobile-nav-item" data-nav="profile">
+      <span>👤</span>
+      <small>Профиль</small>
+    </button>
+  </nav>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
