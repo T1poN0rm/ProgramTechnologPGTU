@@ -1,0 +1,172 @@
+/* Цветовая палитра и базовые переменные */
+:root {
+  --pink-primary: #e83e8c;
+  --pink-hover: #d12c78;
+  --pink-light: #fce8f1;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Кастомные цветовые классы */
+.text-primary-pink {
+  color: var(--pink-primary) !important;
+}
+
+.bg-primary-pink {
+  background-color: var(--pink-primary) !important;
+  color: #fff;
+}
+
+.bg-primary-pink:hover,
+.btn-primary-pink:hover {
+  background-color: var(--pink-hover) !important;
+  color: #fff;
+}
+
+.bg-pink-light {
+  background-color: var(--pink-light);
+}
+
+.btn-primary-pink {
+  background-color: var(--pink-primary);
+  border-color: var(--pink-primary);
+  color: #fff;
+}
+
+.btn-primary-pink:focus {
+  box-shadow: 0 0 0 0.25rem rgba(232, 62, 140, 0.25);
+}
+
+/* Hero-баннер */
+.hero-banner {
+  background: linear-gradient(135deg, #2b2d42 0%, #4a4e69 60%, #e83e8c 100%);
+  min-height: 340px;
+}
+
+.hero-img {
+  height: 360px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-features {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  width: 240px;
+}
+
+/* Карточки товаров */
+.product-img-wrap {
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Фильтры: размеры и цветовые свотчи */
+.size-btn {
+  min-width: 38px;
+  border-radius: 8px;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-swatch.active,
+.color-swatch:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pink-primary);
+}
+
+.swatch-pink {
+  background-color: #f48fb1;
+}
+
+.swatch-beige {
+  background-color: #e9d8c8;
+}
+
+/* Популярные категории */
+.category-img {
+  height: 130px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-img {
+  transform: scale(1.06);
+}
+
+/* Пагинация */
+.page-link {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.page-item.active .page-link {
+  background-color: var(--pink-primary);
+  border-color: var(--pink-primary);
+}
+
+/* Избранное (активное состояние) */
+.favorite-btn.active {
+  background-color: var(--pink-primary);
+  color: #fff;
+  border-color: var(--pink-primary);
+}
+
+/* Адаптивность */
+@media (max-width: 991.98px) {
+  .hero-banner {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .product-img-wrap {
+    height: 190px;
+  }
+}
+
+header,
+footer {
+  width: 100%;
+}
+
+header .navbar,
+footer .bg-dark {
+  max-width: 100%;
+}

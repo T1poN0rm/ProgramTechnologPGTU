@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleShop — Интернет-магазин одежды</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="py-2">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm rounded-4 px-3 py-2">
+        <a class="navbar-brand fw-bold text-primary-pink d-flex align-items-center gap-2" href="#">
+          <i class="bi bi-bag-heart-fill fs-4"></i>
+          <span>StyleShop</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link active fw-semibold text-primary-pink" href="#">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalog">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalog">Женщинам</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalog">Мужчинам</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categories">Сумки</a></li>
+            <li class="nav-item"><a class="nav-link" href="#footer">О нас</a></li>
+            <li class="nav-item"><a class="nav-link" href="#footer">Контакты</a></li>
+          </ul>
+
+          <form class="d-flex me-lg-3 my-2 my-lg-0" role="search" onsubmit="return false;">
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 rounded-start-pill">
+                <i class="bi bi-search text-muted"></i>
+              </span>
+              <input class="form-control bg-light border-start-0 rounded-end-pill" type="search"
+                placeholder="Поиск товаров...">
+            </div>
+          </form>
+
+          <div class="d-flex align-items-center gap-3">
+            <a href="#" class="text-dark text-decoration-none" title="Профиль"><i class="bi bi-person fs-5"></i></a>
+            <a href="#" class="text-dark text-decoration-none position-relative" title="Избранное">
+              <i class="bi bi-heart fs-5"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">2</span>
+            </a>
+            <a href="#" class="text-dark text-decoration-none position-relative" title="Корзина">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span id="cartCount"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary-pink">0</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO BANNER ================= -->
+  <section class="py-3 py-lg-4">
+    <div class="container">
+      <div class="hero-banner rounded-4 overflow-hidden position-relative shadow-sm">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-6 p-4 p-md-5 text-white hero-content">
+            <span class="badge bg-light text-dark mb-2 rounded-pill px-3 py-1">Весенняя коллекция</span>
+            <h1 class="display-5 fw-bold mb-2">Новая коллекция<br>Весна 2026</h1>
+            <p class="lead mb-4 opacity-90">Стильные образы для твоего гардероба. Скидки до 30% на базовые вещи.</p>
+            <a href="#catalog" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-primary-pink">
+              Перейти в каталог <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block position-relative">
+            <img src="images/hero-collection.jpg" alt="Новая коллекция Весна 2026" class="w-100 hero-img">
+          </div>
+        </div>
+
+        <!-- Плашки преимуществ -->
+        <div class="hero-features d-none d-xl-flex flex-column gap-2">
+          <div class="bg-white rounded-3 shadow-sm p-2 px-3 d-flex align-items-center gap-2">
+            <i class="bi bi-truck text-primary-pink fs-5"></i>
+            <div class="small">
+              <div class="fw-semibold">Бесплатная доставка</div>
+              <div class="text-muted">при заказе от 5000 ₽</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-3 shadow-sm p-2 px-3 d-flex align-items-center gap-2">
+            <i class="bi bi-arrow-repeat text-primary-pink fs-5"></i>
+            <div class="small">
+              <div class="fw-semibold">Легкий возврат</div>
+              <div class="text-muted">в течение 30 дней</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-3 shadow-sm p-2 px-3 d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check text-primary-pink fs-5"></i>
+            <div class="small">
+              <div class="fw-semibold">Гарантия качества</div>
+              <div class="text-muted">Только проверенные бренды</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ОСНОВНОЙ КАТАЛОГ ================= -->
+  <main id="catalog" class="py-3 flex-grow-1">
+    <div class="container">
+      <!-- Хлебные крошки -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted">Главная</a></li>
+          <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted">Каталог</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Женская одежда</li>
+        </ol>
+      </nav>
+
+      <div class="row g-4">
+        <!-- ================= ЛЕВАЯ КОЛОНКА: ФИЛЬТРЫ ================= -->
+        <aside class="col-lg-3">
+          <!-- Кнопка фильтров для мобильных -->
+          <button class="btn btn-outline-dark w-100 d-lg-none mb-3 rounded-pill" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mobileFilters" aria-expanded="false" aria-controls="mobileFilters">
+            <i class="bi bi-sliders me-1"></i> Показать фильтры
+          </button>
+
+          <div class="collapse d-lg-block" id="mobileFilters">
+            <div class="card border-0 shadow-sm rounded-4 p-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Фильтры</h5>
+                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none p-0">Сбросить</button>
+              </div>
+
+              <!-- Категории -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">Категории</h6>
+                <div class="list-group list-group-flush small">
+                  <label
+                    class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-1 bg-transparent">
+                    <span><input class="form-check-input me-2" type="checkbox" checked> Платья</span>
+                    <span class="badge bg-light text-dark">18</span>
+                  </label>
+                  <label
+                    class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-1 bg-transparent">
+                    <span><input class="form-check-input me-2" type="checkbox"> Блузки</span>
+                    <span class="badge bg-light text-dark">24</span>
+                  </label>
+                  <label
+                    class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-1 bg-transparent">
+                    <span><input class="form-check-input me-2" type="checkbox"> Джинсы</span>
+                    <span class="badge bg-light text-dark">32</span>
+                  </label>
+                  <label
+                    class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-1 bg-transparent">
+                    <span><input class="form-check-input me-2" type="checkbox"> Брюки</span>
+                    <span class="badge bg-light text-dark">16</span>
+                  </label>
+                  <label
+                    class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-1 bg-transparent">
+                    <span><input class="form-check-input me-2" type="checkbox"> Юбки</span>
+                    <span class="badge bg-light text-dark">14</span>
+                  </label>
+                  <label
+                    class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-1 bg-transparent">
+                    <span><input class="form-check-input me-2" type="checkbox"> Аксессуары</span>
+                    <span class="badge bg-light text-dark">10</span>
+                  </label>
+                </div>
+              </div>
+
+              <hr class="my-3">
+
+              <!-- Размер -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">Размер</h6>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary size-btn">XS</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary size-btn">S</button>
+                  <button type="button" class="btn btn-sm btn-primary-pink size-btn active">M</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary size-btn">L</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary size-btn">XL</button>
+                </div>
+              </div>
+
+              <hr class="my-3">
+
+              <!-- Цвет -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">Цвет</h6>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="color-swatch bg-dark active" title="Черный"></button>
+                  <button type="button" class="color-swatch bg-white border" title="Белый"></button>
+                  <button type="button" class="color-swatch bg-danger" title="Красный"></button>
+                  <button type="button" class="color-swatch swatch-pink" title="Розовый"></button>
+                  <button type="button" class="color-swatch bg-primary" title="Синий"></button>
+                  <button type="button" class="color-swatch swatch-beige border" title="Бежевый"></button>
+                </div>
+              </div>
+
+              <hr class="my-3">
+
+              <!-- Цена -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">Цена</h6>
+                <input type="range" class="form-range" min="0" max="20000" step="500" value="15000" id="priceRange">
+                <div class="d-flex justify-content-between small text-muted mt-1">
+                  <span>0 ₽</span>
+                  <span class="fw-semibold text-dark" id="priceValue">15 000 ₽</span>
+                </div>
+              </div>
+
+              <hr class="my-3">
+
+              <!-- Бренд -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">Бренд</h6>
+                <div class="small">
+                  <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" id="brandZara" checked>
+                    <label class="form-check-label d-flex justify-content-between" for="brandZara">
+                      <span>Zara</span> <span class="text-muted">18</span>
+                    </label>
+                  </div>
+                  <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" id="brandHM">
+                    <label class="form-check-label d-flex justify-content-between" for="brandHM">
+                      <span>H&amp;M</span> <span class="text-muted">24</span>
+                    </label>
+                  </div>
+                  <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" id="brandMango">
+                    <label class="form-check-label d-flex justify-content-between" for="brandMango">
+                      <span>Mango</span> <span class="text-muted">16</span>
+                    </label>
+                  </div>
+                  <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" id="brandUniqlo">
+                    <label class="form-check-label d-flex justify-content-between" for="brandUniqlo">
+                      <span>Uniqlo</span> <span class="text-muted">20</span>
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="brandBefree">
+                    <label class="form-check-label d-flex justify-content-between" for="brandBefree">
+                      <span>Befree</span> <span class="text-muted">12</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Наличие -->
+              <div class="mb-3">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="inStockSwitch" checked>
+                  <label class="form-check-label small fw-semibold" for="inStockSwitch">Только в наличии</label>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary-pink w-100 rounded-pill">Применить фильтры</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================= ПРАВАЯ КОЛОНКА: КАТАЛОГ ================= -->
+        <section class="col-lg-9">
+          <!-- Верхняя панель каталога -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h4 fw-bold mb-0">Женская одежда <span class="text-muted fs-6 fw-normal">(128 товаров)</span></h2>
+
+            <div class="d-flex align-items-center gap-2">
+              <!-- Сортировка (Dropdown) -->
+              <div class="dropdown">
+                <button class="btn btn-white bg-white border shadow-sm dropdown-toggle rounded-pill px-3" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-sort-down me-1 text-primary-pink"></i> Популярные
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                  <li><a class="dropdown-item active" href="#">Популярные</a></li>
+                  <li><a class="dropdown-item" href="#">Сначала дешевые</a></li>
+                  <li><a class="dropdown-item" href="#">Сначала дорогие</a></li>
+                  <li><a class="dropdown-item" href="#">По рейтингу</a></li>
+                  <li><a class="dropdown-item" href="#">Новинки</a></li>
+                </ul>
+              </div>
+
+              <!-- Переключатель вида -->
+              <div class="btn-group bg-white shadow-sm rounded-pill p-1" role="group" aria-label="Вид отображения">
+                <button type="button" class="btn btn-sm btn-primary-pink rounded-pill px-2" title="Сетка">
+                  <i class="bi bi-grid-3x3-gap-fill"></i>
+                </button>
+                <button type="button" class="btn btn-sm text-muted rounded-pill px-2" title="Список">
+                  <i class="bi bi-list-ul"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Сетка карточек товаров -->
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+
+            <!-- Карточка 1 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-1.jpg" class="card-img-top product-img" alt="Платье летнее">
+                  <span class="badge bg-danger position-absolute top-0 start-0 m-2 rounded-pill">-20%</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Платье летнее</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.8 <span class="text-muted">(32)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">3 990 ₽</span>
+                    <span class="text-muted text-decoration-line-through small">4 990 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: XS, S, M, L</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Платье летнее"
+                      data-price="3 990 ₽" data-oldprice="4 990 ₽" data-img="images/product-1.jpg"
+                      data-desc="Легкое летнее платье из натурального хлопка. Идеально подходит для повседневных прогулок и отпуска."
+                      data-sizes="XS, S, M, L">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-2.jpg" class="card-img-top product-img" alt="Джинсовая куртка">
+                  <span class="badge bg-success position-absolute top-0 start-0 m-2 rounded-pill">Хит</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Джинсовая куртка</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.6 <span class="text-muted">(18)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">5 490 ₽</span>
+                    <span class="text-muted text-decoration-line-through small">6 990 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: S, M, L</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Джинсовая куртка"
+                      data-price="5 490 ₽" data-oldprice="6 990 ₽" data-img="images/product-2.jpg"
+                      data-desc="Классическая джинсовая куртка унисекс из плотного денима. Универсальная модель на каждый день."
+                      data-sizes="S, M, L">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-3.jpg" class="card-img-top product-img" alt="Блузка с объемными рукавами">
+                  <span class="badge bg-info text-dark position-absolute top-0 start-0 m-2 rounded-pill">Новинка</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Блузка с объемными рукавами</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.7 <span class="text-muted">(27)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">2 990 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: XS, S, M</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Блузка с объемными рукавами"
+                      data-price="2 990 ₽" data-oldprice="" data-img="images/product-3.jpg"
+                      data-desc="Элегантная блузка с акцентными рукавами. Отлично сочетается с брюками и юбками."
+                      data-sizes="XS, S, M">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-4.jpg" class="card-img-top product-img" alt="Тренч классический">
+                  <span class="badge bg-danger position-absolute top-0 start-0 m-2 rounded-pill">-20%</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Тренч классический</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.9 <span class="text-muted">(41)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">7 990 ₽</span>
+                    <span class="text-muted text-decoration-line-through small">9 990 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: S, M, L, XL</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Тренч классический"
+                      data-price="7 990 ₽" data-oldprice="9 990 ₽" data-img="images/product-4.jpg"
+                      data-desc="Двубортный тренч бежевого оттенка с поясом. Водоотталкивающая ткань премиум-качества."
+                      data-sizes="S, M, L, XL">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 5 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-5.jpg" class="card-img-top product-img" alt="Свитер оверсайз">
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Свитер оверсайз</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.5 <span class="text-muted">(15)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">4 290 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: M, L</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Свитер оверсайз"
+                      data-price="4 290 ₽" data-oldprice="" data-img="images/product-5.jpg"
+                      data-desc="Мягкий вязаный свитер свободного кроя. Согреет в прохладные вечера." data-sizes="M, L">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 6 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-6.jpg" class="card-img-top product-img" alt="Юбка плиссированная">
+                  <span class="badge bg-danger position-absolute top-0 start-0 m-2 rounded-pill">-15%</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Юбка плиссированная</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.8 <span class="text-muted">(22)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">3 190 ₽</span>
+                    <span class="text-muted text-decoration-line-through small">3 790 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: S, M</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Юбка плиссированная"
+                      data-price="3 190 ₽" data-oldprice="3 790 ₽" data-img="images/product-6.jpg"
+                      data-desc="Изящная плиссированная юбка миди. Легкая ткань красиво струится при движении."
+                      data-sizes="S, M">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 7 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-7.jpg" class="card-img-top product-img" alt="Брюки палаццо">
+                  <span class="badge bg-info text-dark position-absolute top-0 start-0 m-2 rounded-pill">Новинка</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Брюки палаццо</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.7 <span class="text-muted">(19)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">4 590 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: S, M, L</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Брюки палаццо"
+                      data-price="4 590 ₽" data-oldprice="" data-img="images/product-7.jpg"
+                      data-desc="Широкие брюки с высокой посадкой. Создают элегантный и современный силуэт."
+                      data-sizes="S, M, L">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Карточка 8 -->
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+                <div class="position-relative product-img-wrap bg-light">
+                  <img src="images/product-8.jpg" class="card-img-top product-img" alt="Кардиган вязаный">
+                  <span class="badge bg-info text-dark position-absolute top-0 start-0 m-2 rounded-pill">Новинка</span>
+                  <button type="button"
+                    class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm favorite-btn"
+                    title="В избранное">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                </div>
+                <div class="card-body d-flex flex-column p-3">
+                  <h5 class="card-title fs-6 fw-semibold mb-1">Кардиган вязаный</h5>
+                  <div class="small text-warning mb-2">
+                    <i class="bi bi-star-fill"></i> 4.9 <span class="text-muted">(11)</span>
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2 mb-2">
+                    <span class="fw-bold fs-5">5 190 ₽</span>
+                  </div>
+                  <div class="small text-muted mb-3">Размеры: S, M, L</div>
+                  <div class="mt-auto d-grid gap-2">
+                    <button type="button" class="btn btn-primary-pink btn-sm rounded-pill add-to-cart-btn">В
+                      корзину</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill quick-view-btn"
+                      data-bs-toggle="modal" data-bs-target="#quickViewModal" data-title="Кардиган вязаный"
+                      data-price="5 190 ₽" data-oldprice="" data-img="images/product-8.jpg"
+                      data-desc="Уютный кардиган крупной вязки с пуговицами. Идеален для многослойных образов."
+                      data-sizes="S, M, L">
+                      Быстрый просмотр
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Пагинация -->
+          <nav aria-label="Навигация по страницам каталога" class="mt-4">
+            <ul class="pagination justify-content-center mb-0">
+              <li class="page-item disabled">
+                <a class="page-link rounded-circle me-1 border-0 shadow-sm" href="#" tabindex="-1" aria-disabled="true">
+                  <i class="bi bi-chevron-left"></i>
+                </a>
+              </li>
+              <li class="page-item active"><a class="page-link rounded-circle me-1 border-0 shadow-sm" href="#">1</a>
+              </li>
+              <li class="page-item"><a class="page-link rounded-circle me-1 border-0 shadow-sm text-dark" href="#">2</a>
+              </li>
+              <li class="page-item"><a class="page-link rounded-circle me-1 border-0 shadow-sm text-dark" href="#">3</a>
+              </li>
+              <li class="page-item"><a class="page-link rounded-circle me-1 border-0 shadow-sm text-dark" href="#">4</a>
+              </li>
+              <li class="page-item"><a class="page-link rounded-circle me-1 border-0 shadow-sm text-dark" href="#">5</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link rounded-circle border-0 shadow-sm text-dark" href="#">
+                  <i class="bi bi-chevron-right"></i>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+
+      <!-- ================= ПОПУЛЯРНЫЕ КАТЕГОРИИ ================= -->
+      <section id="categories" class="mt-5 pt-2">
+        <h3 class="h4 fw-bold mb-3">Популярные категории</h3>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-6 g-3">
+          <div class="col">
+            <a href="#catalog" class="text-decoration-none text-dark">
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-center category-card h-100">
+                <img src="images/cat-1.jpg" class="card-img-top category-img" alt="Платья">
+                <div class="card-body py-2 px-2">
+                  <h6 class="mb-0 small fw-semibold">Платья</h6>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="#catalog" class="text-decoration-none text-dark">
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-center category-card h-100">
+                <img src="images/cat-2.jpg" class="card-img-top category-img" alt="Верхняя одежда">
+                <div class="card-body py-2 px-2">
+                  <h6 class="mb-0 small fw-semibold">Верхняя одежда</h6>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="#catalog" class="text-decoration-none text-dark">
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-center category-card h-100">
+                <img src="images/cat-3.jpg" class="card-img-top category-img" alt="Футболки">
+                <div class="card-body py-2 px-2">
+                  <h6 class="mb-0 small fw-semibold">Футболки</h6>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="#catalog" class="text-decoration-none text-dark">
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-center category-card h-100">
+                <img src="images/cat-4.jpg" class="card-img-top category-img" alt="Джинсы">
+                <div class="card-body py-2 px-2">
+                  <h6 class="mb-0 small fw-semibold">Джинсы</h6>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="#catalog" class="text-decoration-none text-dark">
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-center category-card h-100">
+                <img src="images/cat-5.jpg" class="card-img-top category-img" alt="Аксессуары">
+                <div class="card-body py-2 px-2">
+                  <h6 class="mb-0 small fw-semibold">Аксессуары</h6>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="#catalog" class="text-decoration-none text-dark">
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-center category-card h-100">
+                <img src="images/cat-6.jpg" class="card-img-top category-img" alt="Обувь">
+                <div class="card-body py-2 px-2">
+                  <h6 class="mb-0 small fw-semibold">Обувь</h6>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ПОДПИСКА / ALERT ================= -->
+      <section class="mt-5">
+        <div class="bg-white rounded-4 shadow-sm p-4 border-start border-4 border-primary-pink">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-6 d-flex align-items-center gap-3">
+              <div
+                class="bg-pink-light text-primary-pink rounded-circle d-flex align-items-center justify-content-center p-3 fs-3">
+                <i class="bi bi-envelope-heart"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-1">Будьте в курсе новинок и скидок!</h5>
+                <p class="text-muted small mb-0">Подпишитесь на рассылку и получите скидку 10% на первый заказ.</p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <form class="row g-2 justify-content-lg-end">
+                <div class="col-sm-8">
+                  <input type="email" class="form-control rounded-pill px-3" placeholder="Ваш email" required>
+                </div>
+                <div class="col-sm-4 d-grid">
+                  <button type="submit" class="btn btn-primary-pink rounded-pill">Подписаться</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="footer" class="mt-5 pt-5 pb-4">
+    <div class="container">
+      <div class="bg-dark text-white rounded-4 p-4 p-md-5 shadow-sm">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <a class="navbar-brand fw-bold text-white d-flex align-items-center gap-2 mb-3" href="#">
+              <i class="bi bi-bag-heart-fill fs-4 text-primary-pink"></i>
+              <span>StyleShop</span>
+            </a>
+            <p class="text-white-50 small mb-3">Стильная одежда и аксессуары для тех, кто ценит комфорт и качество.</p>
+            <div class="d-flex gap-3 fs-5">
+              <a href="#" class="text-white-50 text-decoration-none"><i class="bi bi-vk"></i></a>
+              <a href="#" class="text-white-50 text-decoration-none"><i class="bi bi-telegram"></i></a>
+              <a href="#" class="text-white-50 text-decoration-none"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="fw-bold mb-3">Покупателям</h6>
+            <ul class="list-unstyled small text-white-50 d-grid gap-2">
+              <li><a href="#" class="text-white-50 text-decoration-none">Каталог</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Акции</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Доставка</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Возврат</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-6">
+            <h6 class="fw-bold mb-3">Информация</h6>
+            <ul class="list-unstyled small text-white-50 d-grid gap-2">
+              <li><a href="#" class="text-white-50 text-decoration-none">О нас</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Условия использования</a></li>
+              <li><a href="#" class="text-white-50 text-decoration-none">Политика конфиденциальности</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h6 class="fw-bold mb-3">Контакты</h6>
+            <ul class="list-unstyled small text-white-50 d-grid gap-2">
+              <li><i class="bi bi-telephone me-2 text-primary-pink"></i> +7 (999) 123-45-67</li>
+              <li><i class="bi bi-envelope me-2 text-primary-pink"></i> info@styleshop.ru</li>
+              <li><i class="bi bi-geo-alt me-2 text-primary-pink"></i> г. Москва, ул. Модная, 12</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
+          <span>© 2026 StyleShop. Все права защищены.</span>
+          <span>Оплата: <i class="bi bi-credit-card-2-front ms-1"></i> <i class="bi bi-wallet2 ms-1"></i></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО БЫСТРОГО ПРОСМОТРА ================= -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="quickViewModalLabel">Быстрый просмотр</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <img id="modalImg" src="images/product-1.jpg" alt="Товар"
+                class="img-fluid rounded-4 w-100 object-fit-cover" style="max-height: 320px;">
+            </div>
+            <div class="col-md-7">
+              <h4 id="modalTitle" class="fw-bold mb-2">Название товара</h4>
+              <div class="mb-3">
+                <span id="modalPrice" class="fw-bold fs-4 text-primary-pink">3 990 ₽</span>
+                <span id="modalOldPrice" class="text-muted text-decoration-line-through ms-2 small"></span>
+              </div>
+              <p id="modalDesc" class="text-muted small mb-3"></p>
+              <p class="small mb-1"><strong>Доступные размеры:</strong> <span id="modalSizes">S, M, L</span></p>
+              <p class="small text-success mb-4"><i class="bi bi-check-circle-fill me-1"></i> В наличии на складе</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary-pink rounded-pill px-4 modal-add-cart">Добавить в
+                  корзину</button>
+                <button type="button" class="btn btn-outline-secondary rounded-pill"
+                  data-bs-dismiss="modal">Закрыть</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
